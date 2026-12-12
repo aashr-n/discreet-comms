@@ -29,3 +29,10 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["references", ".git", ".venv", "firmware", "hardware"]
+
+[tool.ruff]
+extend-exclude = ["references"]

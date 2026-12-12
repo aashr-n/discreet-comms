@@ -29,3 +29,6 @@ build/
 .DS_Store
 .vscode/
 .idea/
+
+# Local reference repositories (cloned for offline study)
+references/
