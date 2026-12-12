@@ -1,0 +1,12 @@
+Ref,Qty,Part,Requirements,Source
+EMG1,1,OYMotion gForcePro+,8 channels raw EMG via direct BLE,https://www.oymotion.com/en/product32/149
+U1,1,Adafruit 4062,Feather nRF52840 Express,https://www.adafruit.com/product/4062
+U2 U3 U4,3,Adafruit 5648,STEMMA MOSFET driver with flyback diode,https://www.adafruit.com/product/5648
+M1 M2 M3,3,Adafruit 1201,Vibrating mini motor disc 10 mm,https://www.adafruit.com/product/1201
+B1,1,Adafruit 1578,Protected 500 mAh LiPo with matching JST-PH polarity,https://www.adafruit.com/product/1578
+S1,1,NKK M2011SS1W01/CUL,Latching SPST on-off panel toggle or equivalent rated at least 1 A DC at 5 V,https://www.digikey.com/en/products/detail/nkk-switches/M2011SS1W01-CUL/27520000
+R1 R2 R3,3,Stackpole CF14JT47K0,47 kOhm 5% 0.25 W axial cut tape,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT47K0/CF14JT47K0CT-ND/1830391
+C1,1,Panasonic ECE-A1AKS101I,100 uF polarized radial electrolytic 10 V cut tape,https://www.digikey.com/en/products/detail/panasonic-industry/ECE-A1AKS101I/16637758
+Harness,1,Flexible insulated stranded wire,26 AWG power and signal leads with heat shrink and strain relief,
+Carrier,1,Fabric sleeve and pockets,160 x 36 mm clear area with three separate motor pockets and enclosure for electronics,
+Host,1,BLE computer and Micro USB data cable,Python 3.12 and adapter supporting two concurrent peripheral links,

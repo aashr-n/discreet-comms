@@ -1,34 +1,42 @@
 # discreet-comms
 
-Wireless, low-profile human–AI discrete I/O system combining neuromuscular/inertial input, vibrotactile + bone-conduction output, aggressive low-power sleep modes, and semantic/chording compression.
+A wearable interface for quiet, low-bandwidth communication with an AI assistant. The first input goal is **microhandwriting** with a forearm surface EMG band. The **vibrotactile array** is the sole output under development.
 
-## Architecture Overview
+## Start here
 
-### Priority Roadmap
-1. **Phase 1 — Core Low-Latency Bench Loop:** Inertial ring (tap/macro triggers) + single-channel surface EMG (binary/sequential pulses) + BLE GATT link + vibrotactile array prototype.
-2. **Phase 2 — High-Efficiency Input & Audio:** Multi-channel EMG / chording & stenography (~60–100+ WPM ceiling), micro-handwriting decoder, bone-conduction transducer output (with aggressive power gating), and semantic codebook / telegraphic / asymmetric AI expansion.
-3. **Phase 3 — Miniaturization & Power Budget:** Coin-cell / micro-LiPo optimization targeting 4–12 hrs active use via BLE connection-interval tuning and MCU deep sleep.
-4. **Phase 4 (Deprioritized / Backlog) — Sub-Vocal Sensors:** Throat/collar neuromuscular sensing. Intentionally deferred until Phases 1–3 are solid due to electrode concealment, visible jaw/throat motion, and open-vocabulary DIY reliability challenges.
+The prototype targets an eight-channel OYMotion gForcePro+ and a three-site, battery-powered vibration sleeve. A BLE computer reads the band, decodes paced digits or short strings with pauses and requests one response after the string. Hardware performance is unverified.
 
-### Subsystems
-- **Input**
-  - **Surface EMG (`firmware/emg-node`):** Forearm or fabric-embedded sensors ($15–$40/module), low draw; supports binary triggers, chording, and EMG+IMU fusion.
-  - **Inertial Ring (`firmware/ring-imu`):** IMU-based finger-tap, discrete macro triggers, and micro-handwriting detection (jewelry form factor).
-  - **Sub-Vocal (`firmware/subvocal-future`):** *Deprioritized* — throat/collar silent-speech sensing.
-- **Output (`firmware/output-node`)**
-  - **Vibrotactile Array:** Tactile matrix ($1–$2/actuator; $20–$50/array) — high resolution on fingertips/inner wrist, lower spatial resolution on spine/thigh. ~20–40 WPM cognitive ceiling.
-  - **Bone Conduction:** Transducer hidden under hair ($5–$20) with skin-safe adhesive or hair-anchored clip; high draw requiring strict sleep/duty-cycling.
-- **Host / Compression (`src/discreet_comms`)**
-  - **BLE Hub (`ble/`):** Async GATT client via `bleak`.
-  - **DSP (`dsp/`):** Surface EMG filtering, envelope & burst onset detection (`scipy`, `neurokit2`), IMU gesture segmentation.
-  - **Encoding & Semantic Compression (`encoding/`):**
-    - Discrete macro/menu triggers & binary/Morse baseline (~15–30 WPM)
-    - Micro-handwriting (~15–30 WPM)
-    - Chording / stenography (~60–100+ WPM)
-    - Telegraphic output, domain-specific codebooks, structured/indexed responses, and asymmetric AI expansion.
+| Task | Entry point |
+| --- | --- |
+| Try the digit pipeline without hardware | `uv run --offline discreet-comms demo` |
+| Assemble and check the array | [Build guide](docs/BUILD.md) · [Parts](hardware/bom/prototype.csv) · [Printable wiring and sleeve pattern](hardware/schematics/sleeve.pdf) |
+| Check measured drive, vibration decay, EMG interference and the next string | [Hardware measurements](docs/MEASUREMENTS.md) |
+| Record small digits, score a second fitting and try live feedback | [Microhandwriting guide](docs/HANDWRITING.md) |
+| List all commands | `uv run --offline discreet-comms --help` |
+
+## Binary baseline
+
+```sh
+uv run --offline discreet-comms bench --plot bench.png
+```
+
+This separate bench tests binary input. A short flex schedules a sweep from site 1 to site 3. A hold reverses it. The demo uses a synthetic signal and three virtual motors. It runs locally without Bluetooth or hardware.
+
+![The detector accepts two synthetic flexes and ignores a spike and simulated motor pickup. Three sites pulse in opposite orders.](docs/bench.png)
+
+See the [bench guide](docs/BENCH.md) to replay a recording, interpret the timings, or plan a hardware trial.
+
+## Roadmap
+
+1. **Microhandwriting.** Measure digit recognition across band fittings, then measure character errors with automatic boundaries. Keep binary and sequential input as baselines.
+2. **Vibrotactile feedback.** Test whether people can distinguish the sweeps and whether feedback interferes with writing. Revisit bone conduction once the array works reliably.
+3. **Wireless prototype.** Verify both BLE connections on a physical host. Measure end-to-end latency and power, then tune sleep behavior.
+4. **Other input options.** Explore chording, stenography, ring IMU input and macro triggers. Subvocal sensing remains deferred.
+
+The [overview](docs/OVERVIEW.md) and [literature notes](docs/LITERATURE.md) cover longer-term ideas. No wearable throughput or battery life has been measured yet.
 
 ## Development Environment (`otter-vnic` + Local Flashing)
 
 - **Python:** Managed with `uv` (`Python 3.12`). Run tests offline with `uv run --offline pytest`.
-- **Firmware:** Built with PlatformIO (`pio run`) / Arduino CLI (`arduino-cli compile`) / `arm-none-eabi-gcc`.
-- **Note on Hardware Flashing:** Remote builds run on `otter-vnic` (`aarch64`); flash over USB (`esptool`, `mpremote`, `pio run -t upload`) and run live BLE tests from your local workstation or wearable host (e.g. Raspberry Pi).
+- The [output node](firmware/output-node/) runs CircuitPython with onboard BLE. The EMG band keeps its factory firmware.
+- Use a local workstation or wearable host with USB and BLE for installation and live testing. The remote build host lacks direct access to the board.

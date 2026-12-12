@@ -32,3 +32,6 @@ build/
 
 # Local reference repositories (cloned for offline study)
 references/
+
+# Private EMG sessions and feedback trial logs
+/recordings/

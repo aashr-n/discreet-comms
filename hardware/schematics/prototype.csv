@@ -1,0 +1,14 @@
+net,endpoints
+3V,U1.3V S1.1 C1.positive
+VM,S1.2 U2.V+ U3.V+ U4.V+
+GND,U1.GND C1.negative U2.GND U3.GND U4.GND R1.2 R2.2 R3.2
+SITE1,U1.D9 R1.1 U2.In
+SITE2,U1.D10 R2.1 U3.In
+SITE3,U1.D11 R3.1 U4.In
+M1+,U2.+ M1.red
+M1-,U2.- M1.blue
+M2+,U3.+ M2.red
+M2-,U3.- M2.blue
+M3+,U4.+ M3.red
+M3-,U4.- M3.blue
+BATT,B1.JST-PH U1.JST-PH

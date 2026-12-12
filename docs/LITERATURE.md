@@ -2,7 +2,7 @@
 
 This document indexes the cloned open-source reference repositories in `references/` (excluded from git via `.gitignore`) alongside the primary HCI, haptics, biosensing, and LLM-compression literature guiding `discreet-comms`.
 
-> **Roadmap Note:** Sub-vocal throat/collar sensing remains **deprioritized (Phase 4)** per project priorities. Oral/tooth-click and lower-priority wearable concepts are tracked here for architectural comparison.
+> **Roadmap Note:** The current build prioritizes the **surface EMG band and vibrotactile array**. Bone conduction and subvocal sensing are deferred. Oral/tooth-click and lower-priority wearable concepts are tracked here for architectural comparison.
 
 ## 1. Installed Open-Source Reference Repositories (`references/`)
 
@@ -65,6 +65,6 @@ Run `./scripts/fetch_references.sh` after cloning `discreet-comms` to populate `
 | **Electrode Interface** | Wet Ag/AgCl hydrogel (low Z, high SNR) | Dry stainless steel / brass / CB-PDMS / Ti-TPU: higher skin impedance, lower raw SNR, ~15 min settling time | Severe motion artifacts and baseline drift in textile sleeves without GΩ-class active buffering |
 | **Tactile Driver** | 24-channel broadband voice-coil tactors (`TAPS`) / 12-ch VHP (`audio-to-tactile`) | Cheap resonant ERMs/LRAs | ERMs have slow spin-up (>50 ms), degrading temporal coding; LRAs emit audible buzz in quiet rooms |
 
-### Architectural Verdict (Maximum Concealment + Throughput)
+### Earlier design alternatives for maximum concealment and throughput
 1. **Input:** Clothing-covered dry-electrode sEMG (4–8+ channels at ≥1 kHz) paired with `SpeakFaster`-style LLM abbreviation expansion (or intra-oral/tooth-click input for zero external visibility).
 2. **Output:** Concealed electrotactile FPC array (`RingIO` / fingertip/wrist) for silent, sub-mm, 5–7+ bits/s feedback avoiding spinal spatial masking, OR clipped/adhered bone conduction when audio isolation allows.

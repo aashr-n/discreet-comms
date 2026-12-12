@@ -434,6 +434,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "bleak" },
+    { name = "matplotlib" },
     { name = "neurokit2" },
     { name = "numpy" },
     { name = "pydantic" },
@@ -454,6 +455,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "bleak", specifier = ">=3.1.0" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "neurokit2", specifier = ">=0.3.0" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pydantic", specifier = ">=2.14.4" },
