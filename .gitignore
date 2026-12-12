@@ -1,0 +1,31 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Embedded / PlatformIO / Arduino
+.pio/
+.pioenvs/
+.piolibdeps/
+*.elf
+*.bin
+*.hex
+*.uf2
+*.map
+
+# Hardware / CAD
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+*.lck
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
