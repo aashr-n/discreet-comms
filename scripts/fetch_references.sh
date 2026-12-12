@@ -15,6 +15,7 @@ REPOS=(
   "https://github.com/OpenBCI/OpenBCI_Ganglion_Library.git"
   "https://github.com/OpenBCI/Ganglion_Hardware_Design_Files.git"
   "https://github.com/TeamGleason/SpeakFaster.git"
+  "https://github.com/upsidedownlabs/BioAmp-EXG-Pill.git"
 )
 
 for url in "${REPOS[@]}"; do
